@@ -180,7 +180,7 @@ export function renderErrorPage(): string {
         font-size: clamp(14px, 1.1vw, 16px);
         color: var(--muted);
         text-align: center;
-        margin: -24px auto 40px;
+        margin: 0 auto;
         max-width: 520px;
       }
       .actions {
