@@ -171,6 +171,13 @@ export function renderErrorPage(): string {
         20%  { transform: translateX(-50%) translateY(-100%) rotateX(90deg); opacity: 0; filter: blur(6px); }
         100% { transform: translateX(-50%) translateY(-100%) rotateX(90deg); opacity: 0; filter: blur(6px); }
       }
+      .subtext {
+        font-size: clamp(14px, 1.1vw, 16px);
+        color: var(--muted);
+        text-align: center;
+        margin: -24px auto 40px;
+        max-width: 520px;
+      }
       .actions {
         display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
       }
