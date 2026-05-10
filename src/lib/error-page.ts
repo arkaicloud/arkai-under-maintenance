@@ -127,11 +127,49 @@ export function renderErrorPage(): string {
       }
       h1 .accent { color: var(--blue); }
       p.lead {
-        font-size: clamp(16px, 1.4vw, 20px);
+        font-size: clamp(18px, 1.6vw, 22px);
         line-height: 1.6;
         color: var(--muted);
-        max-width: 520px;
+        max-width: 640px;
         margin: 0 auto 40px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .flip-words {
+        position: relative;
+        display: inline-block;
+        min-width: 200px;
+        height: 1.4em;
+        vertical-align: middle;
+        text-align: center;
+        overflow: hidden;
+      }
+      .flip-words span {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%) translateY(100%);
+        opacity: 0;
+        color: var(--blue);
+        font-weight: 600;
+        white-space: nowrap;
+        animation: flipWord 12.5s linear infinite;
+      }
+      .flip-words span:nth-child(1) { animation-delay: 0s; }
+      .flip-words span:nth-child(2) { animation-delay: 2.5s; }
+      .flip-words span:nth-child(3) { animation-delay: 5s; }
+      .flip-words span:nth-child(4) { animation-delay: 7.5s; }
+      .flip-words span:nth-child(5) { animation-delay: 10s; }
+      @keyframes flipWord {
+        0%   { transform: translateX(-50%) translateY(100%) rotateX(-90deg); opacity: 0; filter: blur(6px); }
+        4%   { transform: translateX(-50%) translateY(0) rotateX(0); opacity: 1; filter: blur(0); }
+        16%  { transform: translateX(-50%) translateY(0) rotateX(0); opacity: 1; filter: blur(0); }
+        20%  { transform: translateX(-50%) translateY(-100%) rotateX(90deg); opacity: 0; filter: blur(6px); }
+        100% { transform: translateX(-50%) translateY(-100%) rotateX(90deg); opacity: 0; filter: blur(6px); }
       }
       .actions {
         display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
@@ -186,8 +224,14 @@ export function renderErrorPage(): string {
           <div class="eyebrow">Manutenção programada</div>
           <h1>Sistema em <span class="accent">manutenção.</span></h1>
           <p class="lead">
-            Estamos realizando ajustes para entregar uma operação ainda mais estável.
-            Em instantes voltamos no ar. Obrigado pela paciência.
+            <span>Estamos</span>
+            <span class="flip-words">
+              <span>Otimizando...</span>
+              <span>Atualizando...</span>
+              <span>Sincronizando...</span>
+              <span>Preparando...</span>
+              <span>Estabilizando...</span>
+            </span>
           </p>
           <div class="actions">
             <button class="btn btn-primary" onclick="location.reload()">
