@@ -241,14 +241,6 @@ export function renderErrorPage(): string {
             </span>
           </p>
           <p class="subtext">Em alguns minutos tudo estará disponível novamente.</p>
-          <div class="actions">
-            <button class="btn btn-primary" onclick="location.reload()">
-              Tentar novamente <span class="arrow">↗</span>
-            </button>
-            <a class="btn btn-outline" href="mailto:contato@arkai.com.br">
-              Falar com o time <span class="arrow">↗</span>
-            </a>
-          </div>
         </div>
       </div>
     </main>
