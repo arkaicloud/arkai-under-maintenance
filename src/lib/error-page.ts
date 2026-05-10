@@ -224,8 +224,14 @@ export function renderErrorPage(): string {
           <div class="eyebrow">Manutenção programada</div>
           <h1>Sistema em <span class="accent">manutenção.</span></h1>
           <p class="lead">
-            Estamos realizando ajustes para entregar uma operação ainda mais estável.
-            Em instantes voltamos no ar. Obrigado pela paciência.
+            <span>Estamos</span>
+            <span class="flip-words">
+              <span>Otimizando...</span>
+              <span>Atualizando...</span>
+              <span>Sincronizando...</span>
+              <span>Preparando...</span>
+              <span>Estabilizando...</span>
+            </span>
           </p>
           <div class="actions">
             <button class="btn btn-primary" onclick="location.reload()">
