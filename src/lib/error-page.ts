@@ -93,13 +93,19 @@ export function renderErrorPage(): string {
       }
       main {
         flex: 1;
-        display: grid;
-        place-items: center;
-        padding-block: clamp(64px, 12vh, 140px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: 32px;
       }
       .card {
         max-width: 760px;
+        width: 100%;
         text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
       .eyebrow {
         font-family: 'Roboto Mono', ui-monospace, monospace;
@@ -124,20 +130,19 @@ export function renderErrorPage(): string {
         letter-spacing: -0.04em;
         font-weight: 800;
         margin-bottom: 24px;
+        text-align: center;
       }
       h1 .accent { color: var(--blue); }
       p.lead {
         font-size: clamp(18px, 1.6vw, 22px);
         line-height: 1.6;
         color: var(--muted);
-        max-width: 640px;
-        margin: 0 auto 40px;
+        margin: 0 auto 16px;
         text-align: center;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
       }
       .flip-words {
         position: relative;
