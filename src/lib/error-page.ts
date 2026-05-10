@@ -233,6 +233,7 @@ export function renderErrorPage(): string {
               <span>Estabilizando...</span>
             </span>
           </p>
+          <p class="subtext">Em alguns minutos tudo estará disponível novamente.</p>
           <div class="actions">
             <button class="btn btn-primary" onclick="location.reload()">
               Tentar novamente <span class="arrow">↗</span>
