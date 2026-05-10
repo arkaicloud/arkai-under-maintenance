@@ -1,29 +1,211 @@
 export function renderErrorPage(): string {
   return `<!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>Sistema em manutenção — Arkai</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/arkai-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
-      .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
-      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
-      .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-      a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --ink: #131313;
+        --panel: #121212;
+        --blue: #17BBF5;
+        --white: #ffffff;
+        --muted: #8a8a8a;
+        --line: rgba(255,255,255,0.10);
+      }
+      html, body { height: 100%; }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: var(--ink);
+        color: var(--white);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        position: relative;
+      }
+      body::before {
+        content: '';
+        position: fixed; inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 4px 4px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      body::after {
+        content: '';
+        position: fixed;
+        top: -20%; left: 50%;
+        transform: translateX(-50%);
+        width: 900px; height: 900px;
+        background: radial-gradient(circle, rgba(23,187,245,0.18), transparent 60%);
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .container {
+        max-width: 1520px;
+        width: 100%;
+        margin-inline: auto;
+        padding-inline: clamp(20px, 3vw, 48px);
+        position: relative;
+        z-index: 1;
+      }
+      header.nav {
+        height: 64px;
+        display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand img { width: 28px; height: 28px; display: block; }
+      .wordmark {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.34em;
+        font-size: 14px;
+        color: var(--white);
+      }
+      .nav-status {
+        font-family: 'Roboto Mono', ui-monospace, monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        display: flex; align-items: center; gap: 8px;
+      }
+      .dot {
+        width: 8px; height: 8px; border-radius: 999px;
+        background: var(--blue);
+        box-shadow: 0 0 12px var(--blue);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.8); }
+      }
+      main {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding-block: clamp(64px, 12vh, 140px);
+      }
+      .card {
+        max-width: 760px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-family: 'Roboto Mono', ui-monospace, monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--blue);
+        margin-bottom: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow::before, .eyebrow::after {
+        content: '';
+        width: 28px; height: 1px;
+        background: var(--blue);
+        opacity: 0.6;
+      }
+      h1 {
+        font-size: clamp(40px, 7vw, 88px);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-weight: 800;
+        margin-bottom: 24px;
+      }
+      h1 .accent { color: var(--blue); }
+      p.lead {
+        font-size: clamp(16px, 1.4vw, 20px);
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 520px;
+        margin: 0 auto 40px;
+      }
+      .actions {
+        display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 22px;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .btn .arrow { transition: transform 0.25s ease; display: inline-block; }
+      .btn:hover { transform: translateY(-2px); }
+      .btn:hover .arrow { transform: rotate(45deg); }
+      .btn:active { transform: scale(0.97); }
+      .btn-primary { background: var(--blue); color: var(--ink); }
+      .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.2); }
+      .btn-outline:hover { background: rgba(255,255,255,0.05); }
+      footer.foot {
+        border-top: 1px solid var(--line);
+        padding-block: 20px;
+        font-family: 'Roboto Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      }
     </style>
   </head>
   <body>
-    <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
-      <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+    <div class="container">
+      <header class="nav">
+        <div class="brand">
+          <img src="/arkai-logo.png" alt="Arkai" />
+          <span class="wordmark">Arkai</span>
+        </div>
+        <div class="nav-status"><span class="dot"></span> Status do sistema</div>
+      </header>
+    </div>
+
+    <main>
+      <div class="container">
+        <div class="card">
+          <div class="eyebrow">Manutenção programada</div>
+          <h1>Sistema em <span class="accent">manutenção.</span></h1>
+          <p class="lead">
+            Estamos realizando ajustes para entregar uma operação ainda mais estável.
+            Em instantes voltamos no ar. Obrigado pela paciência.
+          </p>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="location.reload()">
+              Tentar novamente <span class="arrow">↗</span>
+            </button>
+            <a class="btn btn-outline" href="mailto:contato@arkai.com.br">
+              Falar com o time <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
+    </main>
+
+    <div class="container">
+      <footer class="foot">
+        <span>© Arkai — Operação inteligente</span>
+        <span>Voltaremos em breve</span>
+      </footer>
     </div>
   </body>
 </html>`;
